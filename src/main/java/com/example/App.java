@@ -29,7 +29,17 @@ public final class App {
         int port = myObj.nextInt(); 
         Socket MioSocket= new Socket(ip, port); 
         System.out.println("Connessione stabilita con il server");  
+        
         BufferedReader inDalServer = new BufferedReader(new InputStreamReader(MioSocket.getInputStream()));
         PrintWriter outVersoServer = new PrintWriter(MioSocket.getOutputStream(), true);
+        System.out.println("inserisci il messaggio da inviare al server");  
+        String messaggio = myObj.nextLine();  
+
+        outVersoServer.println(messaggio);
+        String risposta = inDalServer.readLine();
+
+        System.out.println("Risposta dal server: " + risposta);
+        MioSocket.close();
+
     }
 }
