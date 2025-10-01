@@ -1,6 +1,9 @@
 package com.example;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.Scanner;
@@ -26,6 +29,7 @@ public final class App {
         int port = myObj.nextInt(); 
         Socket MioSocket= new Socket(ip, port); 
         System.out.println("Connessione stabilita con il server");  
-        
+        BufferedReader inDalServer = new BufferedReader(new InputStreamReader(MioSocket.getInputStream()));
+        PrintWriter outVersoServer = new PrintWriter(MioSocket.getOutputStream(), true);
     }
 }
