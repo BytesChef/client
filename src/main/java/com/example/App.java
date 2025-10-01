@@ -32,14 +32,11 @@ public final class App {
         
         BufferedReader inDalServer = new BufferedReader(new InputStreamReader(MioSocket.getInputStream()));
         PrintWriter outVersoServer = new PrintWriter(MioSocket.getOutputStream(), true);
+
         System.out.println("inserisci il messaggio da inviare al server");  
-        String messaggio = myObj.nextLine();  
+        
 
-        outVersoServer.println(messaggio);
-        String risposta = inDalServer.readLine();
 
-        System.out.println("Risposta dal server: " + risposta);
-        MioSocket.close();
-
+        
     }
 }
